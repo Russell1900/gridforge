@@ -1,0 +1,19 @@
+enemy_id: boss
+name: "Boss"
+max_hp: 500
+speed: 1.5
+gold_reward: 100
+damage_to_base: 10
+size: 1.0
+armor: 0
+behavior_class: basic_walker
+resistances:
+  slow: true
+
+visual:
+  shape: diamond
+  color: [180, 20, 20]
+  size: 0.95
+  outline_color: [255, 60, 60]
+  outline_width: 4
+  pulse_animation: true

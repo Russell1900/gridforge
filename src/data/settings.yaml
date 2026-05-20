@@ -1,0 +1,20 @@
+window:
+  design_width: 1024
+  design_height: 768
+  title: "GridForge"
+  resizable: true
+
+gameplay:
+  starting_lives: 20
+  default_fps: 60
+
+currencies:
+  gold:
+    initial: 200
+
+layout:
+  panel_width: 240
+  hud_height: 40
+
+stages:
+  - stage_1

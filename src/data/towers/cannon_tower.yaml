@@ -1,0 +1,51 @@
+tower_id: cannon_tower
+name: "炮塔"
+description: "范围溅射伤害，攻速慢但威力大"
+base_cost: 100
+sell_ratio: 0.7
+max_hp: 150
+behavior_class: basic_attack
+
+base_stats:
+  damage: 30
+  attack_speed: 0.5
+  range: 2.0
+  splash_radius: 1.0
+  splash_damage_ratio: 0.5
+  projectile_behavior: basic_projectile
+  projectile_speed: 200
+  targeting: first
+
+upgrades:
+  - cost: 50
+    stats:
+      damage: 45
+      attack_speed: 0.5
+      range: 2.0
+      splash_radius: 1.0
+      splash_damage_ratio: 0.5
+      projectile_behavior: basic_projectile
+      projectile_speed: 220
+      targeting: first
+  - cost: 100
+    stats:
+      damage: 65
+      attack_speed: 0.6
+      range: 2.5
+      splash_radius: 1.5
+      splash_damage_ratio: 0.6
+      projectile_behavior: basic_projectile
+      projectile_speed: 250
+      targeting: first
+
+visual:
+  shape: square
+  color: [220, 60, 60]
+  size: 0.85
+  outline_color: [255, 180, 180]
+  outline_width: 2
+  projectile:
+    shape: circle
+    color: [255, 120, 80]
+    size: 6
+    speed: 250

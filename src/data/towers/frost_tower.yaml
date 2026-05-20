@@ -1,0 +1,51 @@
+tower_id: frost_tower
+name: "冰塔"
+description: "攻击附带减速效果，降低敌人移速"
+base_cost: 75
+sell_ratio: 0.7
+max_hp: 100
+behavior_class: frost_effect
+
+base_stats:
+  damage: 5
+  attack_speed: 1.0
+  range: 2.5
+  splash_radius: 0
+  splash_damage_ratio: 0.0
+  projectile_behavior: basic_projectile
+  projectile_speed: 200
+  targeting: first
+
+upgrades:
+  - cost: 40
+    stats:
+      damage: 8
+      attack_speed: 1.0
+      range: 2.5
+      splash_radius: 0
+      splash_damage_ratio: 0.0
+      projectile_behavior: basic_projectile
+      projectile_speed: 220
+      targeting: first
+  - cost: 80
+    stats:
+      damage: 12
+      attack_speed: 1.2
+      range: 3.0
+      splash_radius: 0.5
+      splash_damage_ratio: 0.3
+      projectile_behavior: basic_projectile
+      projectile_speed: 250
+      targeting: first
+
+visual:
+  shape: diamond
+  color: [100, 150, 255]
+  size: 0.7
+  outline_color: [150, 200, 255]
+  outline_width: 2
+  projectile:
+    shape: circle
+    color: [150, 200, 255]
+    size: 5
+    speed: 250

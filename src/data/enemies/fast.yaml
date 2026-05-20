@@ -1,0 +1,18 @@
+enemy_id: fast
+name: "快兵"
+max_hp: 20
+speed: 3.5
+gold_reward: 8
+damage_to_base: 1
+size: 1.0
+armor: 0
+behavior_class: basic_walker
+resistances: {}
+
+visual:
+  shape: triangle
+  color: [220, 180, 30]
+  size: 0.5
+  outline_color: [255, 220, 80]
+  outline_width: 1
+  pulse_animation: false

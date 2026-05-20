@@ -1,0 +1,51 @@
+tower_id: arrow_tower
+name: "箭塔"
+description: "快速单体攻击，射程远"
+base_cost: 50
+sell_ratio: 0.7
+max_hp: 100
+behavior_class: basic_attack
+
+base_stats:
+  damage: 10
+  attack_speed: 1.5
+  range: 3.0
+  splash_radius: 0
+  splash_damage_ratio: 0.0
+  projectile_behavior: basic_projectile
+  projectile_speed: 300
+  targeting: first
+
+upgrades:
+  - cost: 25
+    stats:
+      damage: 16
+      attack_speed: 1.5
+      range: 3.0
+      splash_radius: 0
+      splash_damage_ratio: 0.0
+      projectile_behavior: basic_projectile
+      projectile_speed: 320
+      targeting: first
+  - cost: 50
+    stats:
+      damage: 24
+      attack_speed: 1.8
+      range: 3.5
+      splash_radius: 0
+      splash_damage_ratio: 0.0
+      projectile_behavior: basic_projectile
+      projectile_speed: 350
+      targeting: first
+
+visual:
+  shape: triangle
+  color: [100, 200, 100]
+  size: 0.7
+  outline_color: [150, 255, 150]
+  outline_width: 2
+  projectile:
+    shape: circle
+    color: [255, 255, 100]
+    size: 4
+    speed: 300

@@ -1,0 +1,88 @@
+techs:
+  - tech_id: engineering
+    name: "工程学"
+    description: "所有防御塔伤害提升"
+    max_level: 5
+    levels:
+      - cost: 100
+        effect:
+          type: tower_damage_multiplier
+          value: 1.10
+      - cost: 150
+        effect:
+          type: tower_damage_multiplier
+          value: 1.20
+      - cost: 200
+        effect:
+          type: tower_damage_multiplier
+          value: 1.30
+      - cost: 300
+        effect:
+          type: tower_damage_multiplier
+          value: 1.45
+      - cost: 500
+        effect:
+          type: tower_damage_multiplier
+          value: 1.60
+
+  - tech_id: marksmanship
+    name: "射术"
+    description: "所有防御塔攻击速度提升"
+    max_level: 5
+    levels:
+      - cost: 100
+        effect:
+          type: tower_attack_speed_multiplier
+          value: 1.10
+      - cost: 150
+        effect:
+          type: tower_attack_speed_multiplier
+          value: 1.20
+      - cost: 200
+        effect:
+          type: tower_attack_speed_multiplier
+          value: 1.30
+      - cost: 300
+        effect:
+          type: tower_attack_speed_multiplier
+          value: 1.45
+      - cost: 500
+        effect:
+          type: tower_attack_speed_multiplier
+          value: 1.60
+
+  - tech_id: farsight
+    name: "远望"
+    description: "所有防御塔射程提升"
+    max_level: 3
+    levels:
+      - cost: 150
+        effect:
+          type: tower_range_bonus
+          value: 0.5
+      - cost: 250
+        effect:
+          type: tower_range_bonus
+          value: 1.0
+      - cost: 400
+        effect:
+          type: tower_range_bonus
+          value: 1.5
+
+  - tech_id: thrift
+    name: "理财"
+    description: "初始金币增加"
+    max_level: 3
+    levels:
+      - cost: 100
+        effect:
+          type: starting_gold_bonus
+          value: 50
+      - cost: 200
+        effect:
+          type: starting_gold_bonus
+          value: 100
+      - cost: 350
+        effect:
+          type: starting_gold_bonus
+          value: 200
