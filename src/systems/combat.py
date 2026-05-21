@@ -19,30 +19,29 @@ class CombatSystem:
         return [e for e in self._enemies if e.is_alive]
 
     def update(self, dt):
-        # Tower attack phase
+        alive_enemies = self.get_enemies()
+
         for tower in self._towers:
             tower.update(dt)
             if tower.can_attack():
-                target = tower.find_target(self.get_enemies(), self._grid)
+                target = tower.find_target(alive_enemies, self._grid)
                 if target is not None:
                     projectiles = tower.attack(target)
                     self._projectiles.extend(projectiles)
                     tower.reset_cooldown()
 
-        # Projectile update phase
         dead_projectiles = []
         for proj in self._projectiles:
             hit = proj.update(dt)
             if hit:
-                proj.on_hit(self.get_enemies())
+                proj.on_hit(alive_enemies)
                 if not proj.target.is_alive:
                     gold = proj.target.on_death()
                     self._bus.post(EVENT_ENEMY_KILLED, enemy=proj.target, gold_amount=gold)
                 dead_projectiles.append(proj)
 
-        for proj in dead_projectiles:
-            if proj in self._projectiles:
-                self._projectiles.remove(proj)
+        if dead_projectiles:
+            dead_set = set(dead_projectiles)
+            self._projectiles = [p for p in self._projectiles if p not in dead_set]
 
-        # Remove dead enemies
         self._enemies = [e for e in self._enemies if e.is_alive]

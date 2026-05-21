@@ -30,6 +30,8 @@ class CombatState(GameState):
         self._current_wave_completed = False
 
     def on_enter(self, **kwargs):
+        if "towers" in kwargs:
+            self._towers = kwargs["towers"]
         self._lives = kwargs.get("lives", 20)
         self._wave_controller = WaveController(self._stage_config, self._factory, self._bus)
         self._combat_system = CombatSystem(self._bus, self._grid)
@@ -51,11 +53,12 @@ class CombatState(GameState):
             return
 
         spawned = self._wave_controller.update(dt)
-        for enemy in spawned:
+        if spawned:
             path = self._grid.find_path()
-            if path:
-                enemy.path = path
-            self._combat_system.add_enemy(enemy)
+            for enemy in spawned:
+                if path:
+                    enemy.path = path
+                self._combat_system.add_enemy(enemy)
 
         self._combat_system.update(dt)
         self._check_wave_completion()
@@ -70,18 +73,19 @@ class CombatState(GameState):
             self._lives -= enemy.config.damage_to_base
 
     def _check_wave_completion(self):
-        if self._wave_controller.is_wave_spawning_complete():
-            enemies = self._combat_system.get_enemies()
-            if len(enemies) == 0:
-                if self._wave_controller.is_stage_complete():
-                    self._state_machine.transition_to(
-                        "stage_transition_state", stage_id=self._stage_config.stage_id
-                    )
-                elif not self._current_wave_completed:
-                    self._current_wave_completed = True
-                    next_wave = self._wave_controller.current_wave + 1
-                    self._wave_controller.start_wave(next_wave)
-                    self._current_wave_completed = False
+        if not self._wave_controller.is_wave_spawning_complete():
+            return
+        if len(self._combat_system.get_enemies()) > 0:
+            return
+        if self._wave_controller.is_stage_complete():
+            self._state_machine.transition_to(
+                "stage_transition_state", stage_id=self._stage_config.stage_id
+            )
+        elif not self._current_wave_completed:
+            self._current_wave_completed = True
+            next_wave = self._wave_controller.current_wave + 1
+            self._wave_controller.start_wave(next_wave)
+            self._current_wave_completed = False
 
     def _check_game_over(self):
         if self._lives <= 0:

@@ -7,10 +7,8 @@ class StageTransitionState(GameState):
     def __init__(self, state_machine):
         self._state_machine = state_machine
         self._timer = 0.0
-        self._stage_id = ""
 
     def on_enter(self, **kwargs):
-        self._stage_id = kwargs.get("stage_id", "")
         self._timer = self.TIMEOUT
 
     def on_exit(self):

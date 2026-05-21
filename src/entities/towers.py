@@ -10,10 +10,10 @@ class BasicAttackTower(TowerBase):
         if not alive:
             return None
 
+        r_sq = self.level_data.range**2
         in_range = []
         for e in alive:
-            d = grid.grid_distance(self.position, e.grid_position)
-            if d <= self.level_data.range:
+            if grid.grid_distance_sq(self.position, e.grid_position) <= r_sq:
                 in_range.append(e)
 
         if not in_range:
@@ -21,15 +21,15 @@ class BasicAttackTower(TowerBase):
 
         targeting = self.level_data.targeting
         if targeting == "first":
-            in_range.sort(key=lambda e: e.path_progress)
+            return min(in_range, key=lambda e: e.path_progress)
         elif targeting == "last":
-            in_range.sort(key=lambda e: e.path_progress, reverse=True)
+            return max(in_range, key=lambda e: e.path_progress)
         elif targeting == "strongest":
-            in_range.sort(key=lambda e: e.hp, reverse=True)
+            return max(in_range, key=lambda e: e.hp)
         elif targeting == "closest":
-            in_range.sort(key=lambda e: grid.grid_distance(self.position, e.grid_position))
-
-        return in_range[0]
+            return min(
+                in_range, key=lambda e: grid.grid_distance_sq(self.position, e.grid_position)
+            )
 
     def attack(self, target):
         ld = self.level_data

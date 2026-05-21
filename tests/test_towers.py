@@ -172,6 +172,7 @@ class TestBasicAttackTower:
         g.grid_distance = lambda a, b, method="euclidean": (
             ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5
         )
+        g.grid_distance_sq = lambda a, b: (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2
         return g
 
     def _config_with_targeting(self, base_config, targeting):

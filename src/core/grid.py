@@ -1,6 +1,9 @@
 import heapq
 import math
+from collections import deque
 from constants import EMPTY, BLOCKED
+
+_CARDINAL_DIRS = [(0, -1), (0, 1), (-1, 0), (1, 0)]
 
 
 class Grid:
@@ -81,9 +84,8 @@ class Grid:
 
     def _neighbors(self, pos):
         col, row = pos
-        directions = [(0, -1), (0, 1), (-1, 0), (1, 0)]
         result = []
-        for dc, dr in directions:
+        for dc, dr in _CARDINAL_DIRS:
             nc, nr = col + dc, row + dr
             if self._in_bounds(nc, nr) and self._is_passable(nc, nr):
                 result.append((nc, nr))
@@ -102,6 +104,11 @@ class Grid:
             return abs(dx) + abs(dy)
         return math.sqrt(dx * dx + dy * dy)
 
+    def grid_distance_sq(self, pos_a, pos_b):
+        dx = pos_a[0] - pos_b[0]
+        dy = pos_a[1] - pos_b[1]
+        return dx * dx + dy * dy
+
     def find_blocking_towers(self):
         """Return list of blocked positions that, if removed, might open a path."""
         # BFS from entry to find reachable cells
@@ -109,15 +116,13 @@ class Grid:
         # Blocking towers are BLOCKED cells adjacent to reachable area
         blockers = set()
         for col, row in reachable:
-            for dc, dr in [(0, -1), (0, 1), (-1, 0), (1, 0)]:
+            for dc, dr in _CARDINAL_DIRS:
                 nc, nr = col + dc, row + dr
                 if self._in_bounds(nc, nr) and self._cells[nc][nr] == BLOCKED:
                     blockers.add((nc, nr))
         return sorted(blockers)
 
     def _bfs_reachable(self, start):
-        from collections import deque
-
         visited = {start}
         queue = deque([start])
         while queue:

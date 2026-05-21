@@ -23,8 +23,6 @@ def register_projectile(name):
 
 
 class ProjectileBase:
-    HIT_THRESHOLD = 5.0
-
     def __init__(self, start_pos, target, config):
         self.start_pos = list(start_pos)
         self.target = target

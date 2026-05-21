@@ -57,6 +57,7 @@ class Game:
         tower_configs = [self._config_loader.load_tower_config(tid) for tid in tower_ids]
 
         # Stage config
+        stage_config = None
         if settings.stages:
             stage_config = self._config_loader.load_stage_config(settings.stages[0])
 

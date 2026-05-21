@@ -21,7 +21,6 @@ class EnemyBase(ABC):
         self.pixel_position = list(self._grid_to_pixel(path[0]))
         self.slow_factor = 1.0
         self.slow_timer = 0.0
-        self.active_effects = []
 
     @property
     def path_progress(self):

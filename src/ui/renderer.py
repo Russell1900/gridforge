@@ -3,10 +3,11 @@ import pygame
 
 
 class Renderer:
-    def __init__(self, grid, grid_rect, cell_size):
+    def __init__(self, grid, grid_rect, cell_size, get_ticks=None):
         self._grid = grid
         self.grid_rect = grid_rect
         self.cell_size = cell_size
+        self._get_ticks = get_ticks if get_ticks is not None else pygame.time.get_ticks
 
     def _grid_to_pixel(self, col, row):
         return (
@@ -67,12 +68,10 @@ class Renderer:
         vis = enemy.config.visual
         half = int(self.cell_size * vis.size / 2)
 
-        # Pulse animation for bosses
         if vis.pulse_animation:
-            pulse = 1.0 + 0.1 * math.sin(pygame.time.get_ticks() * 0.005)
+            pulse = 1.0 + 0.1 * math.sin(self._get_ticks() * 0.005)
             half = int(half * pulse)
 
-        # Slow indicator
         if enemy.slow_factor < 1.0:
             pygame.draw.circle(screen, (100, 150, 255), (px, py), half + 4, 2)
 
@@ -80,7 +79,6 @@ class Renderer:
             screen, vis.shape, (px, py), half, vis.color, vis.outline_color, vis.outline_width
         )
 
-        # Health bar
         if enemy.hp < enemy.config.max_hp:
             bar_width = half * 2
             bar_height = 4
